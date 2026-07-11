@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-places-api-key" content="">
+    <title>Search Results - Pg.livechennai</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body>
+    <nav class="navbar glass-heavy">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <span class="brand-mark"><i class="fa-solid fa-location-dot"></i></span>
+                <span class="brand-text"><span>Pg</span><span class="brand-dot">.</span><span class="brand-highlight">livechennai</span></span>
+            </a>
+
+            <div class="nav-actions">
+                <button class="btn-icon" id="saved-btn" aria-label="Saved Properties" title="Favorites">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="badge" id="saved-count">0</span>
+                </button>
+                <a href="index.html#hero" class="btn btn-outline">
+                    <i class="fa-solid fa-arrow-left"></i> Change Search
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="section search-results-section">
+            <div class="section-header">
+                <div>
+                    <h1>Search Results</h1>
+                    <p id="result-summary">Showing available Chennai stays</p>
+                </div>
+            </div>
+
+            <div class="search-box results-search-box glass-heavy">
+                <div class="search-fields">
+                    <div class="input-group property-name-group">
+                        <i class="fa-solid fa-magnifying-glass input-icon"></i>
+                        <input type="search" id="search-name" placeholder="Search PG, hostel, rental name">
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-location-dot input-icon"></i>
+                        <select id="search-location">
+                            <option>Select Location</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-bed input-icon"></i>
+                        <select id="search-type">
+                            <option>Any Type</option>
+                            <option>PG</option>
+                            <option>Coliving</option>
+                            <option>Apartment</option>
+                            <option>Hostel</option>
+                            <option>Private Room</option>
+                            <option>Shared Room</option>
+                            <option>Villa</option>
+                        </select>
+                    </div>
+                    <button type="button" class="btn btn-primary search-btn" id="results-search-btn">
+                        <i class="fa-solid fa-search"></i> Search Stays
+                    </button>
+                </div>
+                <div id="search-feedback" class="text-red results-search-feedback"></div>
+            </div>
+
+            <div class="result-filter-bar" id="active-filters"></div>
+            <div class="results-grid" id="results-list"></div>
+        </section>
+    </main>
+
+    <script>var module = { exports: {} };</script>
+    <script src="js/pg.js"></script>
+    <script src="js/apartment.js"></script>
+    <script src="js/coliving.js"></script>
+    <script src="js/privateroom.js"></script>
+    <script src="js/hostel.js"></script>
+    <script src="js/sharedroom.js"></script>
+    <script src="js/villa.js"></script>
+    <script src="js/cards.js"></script>
+    <script src="js/search-results.js"></script>
+</body>
+
+</html>

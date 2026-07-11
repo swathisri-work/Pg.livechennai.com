@@ -1,0 +1,203 @@
+/* =========================================
+   STYLE.CSS - Base theme & Typography
+   Project: ChennaiStay
+   Theme: Strict Red & White
+========================================= */
+
+:root {
+    /* Colors - Light Theme */
+    --bg-main: #ffffff;
+    --bg-secondary: #fafafa;
+    --bg-card: #ffffff;
+    
+    --text-primary: #111111;
+    --text-secondary: #555555;
+    
+    --color-primary: #cc0000;
+    --color-primary-dark: #990000;
+    --color-primary-light: #e60000;
+    --color-primary-soft: #ff3333;
+    
+    --border-color: #eeeeee;
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.3);
+    
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 12px rgba(204, 0, 0, 0.08); /* Subtle red shadow tint */
+    --shadow-lg: 0 12px 24px rgba(204, 0, 0, 0.12);
+    
+    /* Layout */
+    --nav-height: 70px;
+    --border-radius: 12px;
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+[data-theme="dark"] {
+    --bg-main: #111111;
+    --bg-secondary: #1a1a1a;
+    --bg-card: #222222;
+    
+    --text-primary: #ffffff;
+    --text-secondary: #aaaaaa;
+    
+    /* Reds pop out more in dark mode, keep them same for consistency or slightly brighter */
+    --color-primary: #cc0000;
+    
+    --border-color: #333333;
+    --glass-bg: rgba(17, 17, 17, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.05);
+    
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.5);
+    --shadow-md: 0 4px 12px rgba(204, 0, 0, 0.15);
+    --shadow-lg: 0 12px 24px rgba(204, 0, 0, 0.25);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+}
+
+h1 { font-size: 3rem; letter-spacing: -0.05em; }
+h2 { font-size: 2.25rem; letter-spacing: -0.02em; }
+h3 { font-size: 1.5rem; }
+
+p { margin-bottom: 1rem; }
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover { color: var(--color-primary-dark); }
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* Utilities */
+.text-red { color: var(--color-primary) !important; }
+.text-center { text-align: center; }
+.d-none { display: none !important; }
+
+.section {
+    padding: 5rem 5%;
+}
+
+.gray-bg {
+    background-color: var(--bg-secondary);
+}
+
+/* Glassmorphism Classes */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+}
+
+.glass-heavy {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Base Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: #ffffff !important; /* Always white on red bg */
+    box-shadow: 0 4px 15px rgba(204, 0, 0, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(204, 0, 0, 0.4);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--color-primary);
+    color: var(--color-primary) !important;
+}
+
+.btn-outline:hover {
+    background: var(--color-primary);
+    color: #ffffff !important;
+}
+
+.btn-icon {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 1.25rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-icon:hover {
+    color: var(--color-primary);
+    background: rgba(204, 0, 0, 0.05);
+}
+
+/* Forms */
+input, select, textarea {
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--text-primary);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    transition: var(--transition);
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(204, 0, 0, 0.1);
+}
+
+/* Mobile Visibility */
+.mobile-only { display: none; }
+
+@media (max-width: 768px) {
+    .desktop-only { display: none !important; }
+    .mobile-only { display: flex; }
+    h1 { font-size: 2.25rem; }
+    h2 { font-size: 1.75rem; }
+}

@@ -1,0 +1,56 @@
+/* =========================================
+   ANIMATIONS.CSS - Motion and Keyframes
+========================================= */
+
+@keyframes metroMove {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(600%); }
+}
+
+@keyframes progress {
+    0% { stroke-dasharray: 0 100; }
+}
+
+@keyframes scaleIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.card-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-lift:hover {
+    transform: translateY(-5px);
+}
+
+/* Custom Marker Pulsing for leaflet */
+.pulse-marker {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    box-shadow: 0 0 0 rgba(204, 0, 0, 0.4);
+    animation: animateMarker 2s infinite;
+    cursor: pointer;
+}
+
+.pulse-marker.metro {
+    background: var(--color-primary-dark);
+}
+
+.pulse-marker.itpark {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-soft));
+    border-radius: 4px;
+}
+
+@keyframes animateMarker {
+    0% {
+        box-shadow: 0 0 0 0 rgba(204, 0, 0, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(204, 0, 0, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(204, 0, 0, 0);
+    }
+}

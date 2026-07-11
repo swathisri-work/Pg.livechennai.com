@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="google-places-api-key" content="">
+    <title>Pg.livechennai - Premium Rental Marketplace</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body>
+    <!-- Top Navigation -->
+    <nav class="navbar glass-heavy">
+        <div class="nav-container">
+            <a href="#" class="brand">
+                <span class="brand-mark"><i class="fa-solid fa-location-dot"></i></span>
+                <span class="brand-highlight">Pg.livechennai.com</span>
+            </a>
+
+            <div class="nav-links desktop-only">
+                <a href="#hero" class="nav-link active">Search Stays</a>
+                <a href="#sec-women" class="nav-link">Women Safe</a>
+                <a href="#sec-student" class="nav-link">Students</a>
+                <a href="#sec-it" class="nav-link">IT Corridors</a>
+            </div>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="btn-icon" aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="btn-icon desktop-only" id="saved-btn" aria-label="Saved Properties" title="Favorites">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="badge" id="saved-count">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-bg-illustration">
+                <div class="hero-shapes"></div>
+                <div class="metro-line-anim"></div>
+            </div>
+            <div class="hero-content">
+                <h1 class="hero-title">Find Your Perfect <span class="text-red">Chennai</span> Stays</h1>
+                <p class="hero-subtitle">Premium PGs, Hostels & Rentals explicitly curated for the city</p>
+
+                <div class="search-box glass-heavy card-lift">
+                    <div class="search-fields">
+                        <div class="input-group property-name-group">
+                            <i class="fa-solid fa-magnifying-glass input-icon"></i>
+                            <input type="search" id="search-name" placeholder="Search PG, hostel, rental name">
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-location-dot input-icon"></i>
+                            <select id="search-location">
+                                <option>Select Location</option>
+                                <option>Adambakkam</option>
+                                <option>Adyar</option>
+                                <option>Agaram</option>
+                                <option>Akkarai</option>
+                                <option>Alandur</option>
+                                <option>Alapakkam</option>
+                                <option>Alwarpet</option>
+                                <option>Ambattur</option>
+                                <option>Ambattur Estate</option>
+                                <option>Aminjikarai</option>
+                                <option>Anakaputhur</option>
+                                <option>Anna Nagar</option>
+                                <option>Anna Nagar East</option>
+                                <option>Anna Nagar West</option>
+                                <option>Arumbakkam</option>
+                                <option>Ashok Nagar</option>
+                                <option>Avadi</option>
+                                <option>Ayanavaram</option>
+                                <option>Besant Nagar</option>
+                                <option>Camp Road</option>
+                                <option>Chetpet</option>
+                                <option>Chintadripet</option>
+                                <option>Chitlapakkam</option>
+                                <option>Choolai</option>
+                                <option>Choolaimedu</option>
+                                <option>Chromepet</option>
+                                <option>Egmore</option>
+                                <option>Ennore</option>
+                                <option>Ernavoor</option>
+                                <option>Foreshore Estate</option>
+                                <option>George Town</option>
+                                <option>Gerugambakkam</option>
+                                <option>Gopalapuram</option>
+                                <option>Gowrivakkam</option>
+                                <option>Guduvanchery</option>
+                                <option>Guindy</option>
+                                <option>Injambakkam</option>
+                                <option>Iyyappanthangal</option>
+                                <option>Jafferkhanpet</option>
+                                <option>KK Nagar</option>
+                                <option>Kaladipet</option>
+                                <option>Kanathur</option>
+                                <option>Kandanchavadi</option>
+                                <option>Kannagi Nagar</option>
+                                <option>Karambakkam</option>
+                                <option>Karapakkam</option>
+                                <option>Kattankulathur</option>
+                                <option>Keelkattalai</option>
+                                <option>Kelambakkam</option>
+                                <option>Kellys</option>
+                                <option>Kilpauk</option>
+                                <option>Kolapakkam</option>
+                                <option>Kolathur</option>
+                                <option>Korattur</option>
+                                <option>Kottivakkam</option>
+                                <option>Kotturpuram</option>
+                                <option>Kovilambakkam</option>
+                                <option>Koyambedu</option>
+                                <option>Kundrathur</option>
+                                <option>Madambakkam</option>
+                                <option>Madhavaram</option>
+                                <option>Madipakkam</option>
+                                <option>Maduravoyal</option>
+                                <option>Mambalam</option>
+                                <option>Manali</option>
+                                <option>Manapakkam</option>
+                                <option>Mandaveli</option>
+                                <option>Mangadu</option>
+                                <option>Mannivakkam</option>
+                                <option>Maraimalai Nagar</option>
+                                <option>Medavakkam</option>
+                                <option>Meenambakkam</option>
+                                <option>Minjur</option>
+                                <option>MKB Nagar</option>
+                                <option>Mogappair</option>
+                                <option>Mogappair East</option>
+                                <option>Mogappair West</option>
+                                <option>Moolakadai</option>
+                                <option>Moulivakkam</option>
+                                <option>MRC Nagar</option>
+                                <option>Mudichur</option>
+                                <option>Mugalivakkam</option>
+                                <option>Mylapore</option>
+                                <option>Nandambakkam</option>
+                                <option>Nanganallur</option>
+                                <option>Nanmangalam</option>
+                                <option>Navalur</option>
+                                <option>Neelankarai</option>
+                                <option>Nerkundram</option>
+                                <option>Nesapakkam</option>
+                                <option>Nolambur</option>
+                                <option>Nungambakkam</option>
+                                <option>Oragadam</option>
+                                <option>Otteri</option>
+                                <option>Padappai</option>
+                                <option>Padur</option>
+                                <option>Padi</option>
+                                <option>Palavakkam</option>
+                                <option>Pallavaram</option>
+                                <option>Pallikaranai</option>
+                                <option>Pammal</option>
+                                <option>Park Town</option>
+                                <option>Parrys</option>
+                                <option>Pattabiram</option>
+                                <option>Perambur</option>
+                                <option>Peravallur</option>
+                                <option>Periyar Nagar</option>
+                                <option>Perumbakkam</option>
+                                <option>Perungalathur</option>
+                                <option>Perungudi</option>
+                                <option>Poonamallee</option>
+                                <option>Porur</option>
+                                <option>Pozhichalur</option>
+                                <option>Pudupet</option>
+                                <option>Puzhal</option>
+                                <option>Puzhuthivakkam</option>
+                                <option>RA Puram</option>
+                                <option>Rajakilpakkam</option>
+                                <option>Ramapuram</option>
+                                <option>Red Hills</option>
+                                <option>Royapettah</option>
+                                <option>Royapuram</option>
+                                <option>Saidapet</option>
+                                <option>Saligramam</option>
+                                <option>Santhome</option>
+                                <option>Selaiyur</option>
+                                <option>Sembakkam</option>
+                                <option>Semmenchery</option>
+                                <option>Shenoy Nagar</option>
+                                <option>Sholinganallur</option>
+                                <option>Siruseri</option>
+                                <option>Sithalapakkam</option>
+                                <option>Sowcarpet</option>
+                                <option>St Thomas Mount</option>
+                                <option>Tambaram</option>
+                                <option>Tambaram East</option>
+                                <option>Tambaram West</option>
+                                <option>Taramani</option>
+                                <option>Teynampet</option>
+                                <option>Thirumangalam</option>
+                                <option>Thirumazhisai</option>
+                                <option>Thirumullaivoyal</option>
+                                <option>Thiruninravur</option>
+                                <option>Thiruvanmiyur</option>
+                                <option>Thiruverkadu</option>
+                                <option>Thoraipakkam</option>
+                                <option>Tiruvottiyur</option>
+                                <option>Tondiarpet</option>
+                                <option>Triplicane</option>
+                                <option>Ullagaram</option>
+                                <option>Urapakkam</option>
+                                <option>Vadapalani</option>
+                                <option>Valasaravakkam</option>
+                                <option>Vanagaram</option>
+                                <option>Velachery</option>
+                                <option>Vengaivasal</option>
+                                <option>Villivakkam</option>
+                                <option>Virugambakkam</option>
+                                <option>Vyasarpadi</option>
+                                <option>Washermanpet</option>
+                                <option>West Mambalam</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-bed input-icon"></i>
+                            <select id="search-type">
+                                <option>Any Type</option>
+                                <option>PG</option>
+                                <option>Coliving</option>
+                                <option>Apartment</option>
+                                <option>Hostel</option>
+                                <option>Private Room</option>
+                                <option>Shared Room</option>
+                                <option>Villa</option>
+                            </select>
+                        </div>
+                        <button type="button" class="btn btn-primary search-btn" onclick="executeSearch()"><i
+                                class="fa-solid fa-search"></i> Search
+                            Stays</button>
+                        <a href="search-results.html" class="btn btn-outline search-btn">
+                            <i class="fa-solid fa-border-all"></i> Show All
+                        </a>
+                        <script>
+                            function executeSearch() {
+                                const searchName = document.getElementById('search-name');
+                                const searchLocation = document.getElementById('search-location');
+                                const searchType = document.getElementById('search-type');
+                                const searchBudget = document.getElementById('search-budget');
+                                const feedback = document.getElementById('search-feedback');
+
+                                const nameVal = searchName ? searchName.value.trim() : '';
+                                const locationVal = searchLocation && searchLocation.value !== 'Select Location' ? searchLocation.value : '';
+                                const typeVal = searchType && searchType.value !== 'Any Type' ? searchType.value : '';
+                                const budgetVal = searchBudget ? searchBudget.value : '';
+
+                                if (!nameVal && !locationVal) {
+                                    if (feedback) feedback.textContent = "Enter a PG/rental name or select a location";
+                                    return;
+                                }
+                                if (feedback) feedback.textContent = "";
+
+                                const params = new URLSearchParams();
+                                if (nameVal) params.set('name', nameVal);
+                                if (locationVal) params.set('location', locationVal);
+                                if (typeVal) params.set('type', typeVal);
+                                if (budgetVal) params.set('budget', budgetVal);
+
+                                window.location.href = 'search-results.html?' + params.toString();
+                            }
+                        </script>
+                        <!-- Search feedback text -->
+                        <div id="search-feedback" class="text-red"
+                            style="width:100%; text-align:left; font-weight:bold; height:20px;"></div>
+                    </div>
+        </section>
+
+        <section class="section gray-bg" id="sec-women">
+            <div class="section-header">
+                <div>
+                    <h2>Women Safe Stays</h2>
+                    <p>Selected PGs, hostels, and shared stays for women</p>
+                </div>
+                <a href="search-results.html?section=women" class="show-all-link">Show all <i
+                        class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="prop-horizontal-scroll" id="women-safe-scroll"></div>
+        </section>
+
+        <section class="section" id="sec-student">
+            <div class="section-header">
+                <div>
+                    <h2>Student Stays</h2>
+                    <p>Hostels, PGs, and budget rooms for students</p>
+                </div>
+                <a href="search-results.html?section=student" class="show-all-link">Show all <i
+                        class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="prop-horizontal-scroll" id="student-scroll"></div>
+        </section>
+
+        <section class="section gray-bg" id="sec-it">
+            <div class="section-header">
+                <div>
+                    <h2>IT Corridor Stays</h2>
+                    <p>Options around OMR, Guindy, Perungudi, and Sholinganallur</p>
+                </div>
+                <a href="search-results.html?section=it" class="show-all-link">Show all <i
+                        class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="prop-horizontal-scroll" id="it-scroll"></div>
+        </section>
+
+        <!-- Dynamic Specific Sections -->
+        <section class="section gray-bg" id="sec-pg">
+            <div class="section-header">
+                <div>
+                    <h2>Featured PGs</h2>
+                    <p>Top paying guest stays across Chennai</p>
+                </div>
+                <a href="search-results.html?type=PG" class="show-all-link">Show all <i
+                        class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="prop-horizontal-scroll" id="pg-scroll"></div>
+        </section>
+
+        <section class="section" id="sec-hostel">
+            <div class="section-header">
+                <div>
+                    <h2>Featured Hostels</h2>
+                    <p>Best student & backpacker hostels</p>
+                </div>
+                <a href="search-results.html?type=Hostel" class="show-all-link">Show all <i
+                        class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="prop-horizontal-scroll" id="hostel-scroll"></div>
+        </section>
+
+        <section class="section gray-bg" id="sec-apartment">
+            <div class="section-header">
+                <div>
+                    <h2>Featured Apartments</h2>
+                    <p>Premium flats & apartments</p>
+                </div>
+                <a href="search-results.html?type=Apartment" class="show-all-link">Show all <i
+                        class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="prop-horizontal-scroll" id="apartment-scroll"></div>
+        </section>
+
+        <section class="section" id="sec-coliving">
+            <div class="section-header">
+                <div>
+                    <h2>Featured Coliving</h2>
+                    <p>Modern shared living spaces</p>
+                </div>
+                <a href="search-results.html?type=Coliving" class="show-all-link">Show all <i
+                        class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="prop-horizontal-scroll" id="coliving-scroll"></div>
+        </section>
+
+        <section class="section gray-bg" id="sec-privateroom">
+            <div class="section-header">
+                <div>
+                    <h2>Featured Private Rooms</h2>
+                    <p>Comfort and privacy</p>
+                </div>
+                <a href="search-results.html?type=Private%20Room" class="show-all-link">Show all <i
+                        class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="prop-horizontal-scroll" id="privateroom-scroll"></div>
+        </section>
+
+        <section class="section" id="sec-sharedroom">
+            <div class="section-header">
+                <div>
+                    <h2>Featured Shared Rooms</h2>
+                    <p>Pocket-friendly shared spaces</p>
+                </div>
+                <a href="search-results.html?type=Shared%20Room" class="show-all-link">Show all <i
+                        class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="prop-horizontal-scroll" id="sharedroom-scroll"></div>
+        </section>
+
+        <section class="section gray-bg" id="sec-villa">
+            <div class="section-header">
+                <div>
+                    <h2>Featured Villas</h2>
+                    <p>Luxury independent houses</p>
+                </div>
+                <a href="search-results.html?type=Villa" class="show-all-link">Show all <i
+                        class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="prop-horizontal-scroll" id="villa-scroll"></div>
+        </section>
+
+        <footer style="background: #cc0000; padding: var(--space-xl) 0; text-align: center;">
+            <p style="color: white;">
+                &copy; 2026 Pg.livechennai. JB soft systems. All Rights Reserved.
+            </p>
+        </footer>
+
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+        <script>var module = { exports: {} };</script>
+        <script src="js/pg.js"></script>
+        <script src="js/apartment.js"></script>
+        <script src="js/coliving.js"></script>
+        <script src="js/privateroom.js"></script>
+        <script src="js/hostel.js"></script>
+        <script src="js/sharedroom.js"></script>
+        <script src="js/villa.js"></script>
+        <script src="js/cards.js"></script>
+        <script src="js/data.js"></script>
+        <script src="js/map.js"></script>
+        <script src="js/ui.js"></script>
+        <script src="js/app.js"></script>
+
+</html>
