@@ -18,7 +18,7 @@ The platform provides an intuitive interface for browsing accommodations with pr
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 ### Frontend
 - HTML5
